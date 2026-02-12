@@ -1,0 +1,32 @@
+services:
+  worker:
+    image: ghcr.io/jdholdren/seymour-worker:v0.2.4
+    environment:
+      - DATABASE=/data/citadel/citadel.sqlite
+      - TEMPORAL_HOST_PORT=temporal-server:7236
+    volumes:
+      - ./data/citadel:/data/citadel
+    depends_on:
+      - temporal-server
+  api:
+    image: ghcr.io/jdholdren/seymour-api:v0.2.4
+    ports:
+      - "4444:4444"
+    environment:
+      - DATABASE=/data/citadel/citadel.sqlite
+      - TEMPORAL_HOST_PORT=temporal-server:7236
+      - PORT=4444
+      - CORS=http://localhost:3000
+    volumes:
+      - ./data/citadel:/data/citadel
+    depends_on:
+      - temporal-server
+  fe:
+    image: ghcr.io/jdholdren/seymour-fe:v0.2.2
+    ports:
+      - "3000:80"
+    environment:
+      - VITE_API_HOST=http://localhost:4444
+  temporal-server:
+    image: ghcr.io/jdholdren/seymour-temporal:v0.2.1
+    restart: unless-stopped
