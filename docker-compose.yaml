@@ -22,7 +22,7 @@ services:
     depends_on:
       - temporal-server
   fe:
-    image: ghcr.io/jdholdren/seymour-fe:v0.2.2
+    image: ghcr.io/jdholdren/seymour-fe:v0.2.3
     ports:
       - "3000:80"
     environment:
